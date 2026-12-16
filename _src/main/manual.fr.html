@@ -1,0 +1,187 @@
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Donexa</a> › <a href="/opencarenet/">OpenCarenet CHE</a> › Manuel du formateur</p>
+        <h1>Manuel du formateur : Malariya Pi dans OpenCareNet</h1>
+        <p class="lead">Pour les formateurs des agents de santé communautaire (ASC). Mis à jour le 16 décembre 2026, pour OpenCareNet 1.0.1 (build 29).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc">
+        <article class="prose">
+          <h2 id="outil">1. L'outil intégré</h2>
+          <p>Malariya Pi n'est plus une application à part : le test de paludisme assisté par l'IA d'Audere se fait <strong>dans OpenCareNet</strong>, au cours de la prise en charge d'un malade. L'ASC ne saisit les informations qu'une fois ; elles servent au traitement, à la référence, au rapport DHIS2 et au tableau de bord.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Partie</th><th>Qui l'utilise</th><th>Ce qu'elle fait</th></tr></thead>
+              <tbody>
+                <tr><td>Parcours « Soigner dans la communauté » (carte <strong>Prise en charge</strong>)</td><td>ASC</td><td>Symptômes, signes de danger, puis traitement du paludisme, de la toux et de la diarrhée, et suivi après 2 à 3 jours</td></tr>
+                <tr><td>Malariya Pi (dans le parcours)</td><td>ASC</td><td>Choix du TDR, instructions, minuterie, photo, lecture de l'IA, lecture de l'ASC, traitement ou référence avec code</td></tr>
+                <tr><td>Tableau de bord « Paludisme (Malariya Pi) »</td><td>Superviseurs, district, Enabel, PNLP</td><td>Tests, taux de positivité, accord IA / ASC, ASC à superviser, respect des directives, stock</td></tr>
+                <tr><td>Rapport mensuel DHIS2</td><td>Envoyé depuis l'application</td><td>Les résultats de Malariya Pi comptent dans les indicateurs du canevas mensuel</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>L'IA lit la photo du TDR <strong>sur le téléphone</strong>, sans internet. Elle ne remplace pas l'ASC : c'est toujours la lecture de l'ASC qui décide du traitement.</p>
+          <p>Pendant la phase de validation, Malariya Pi et la carte <strong>Prise en charge</strong> ne sont visibles que pour les comptes du groupe <strong>EARLY TESTER</strong> (voir section 2).</p>
+
+          <h2 id="avant">2. Avant la formation</h2>
+          <p>Un ASC ne voit Malariya Pi que si son compte est complet, dans le bon groupe, et synchronisé. À faire dans l'administration (oche.donexa.org), puis sur chaque téléphone.</p>
+          <h3>Dans l'administration</h3>
+          <ol>
+            <li><strong>Organisation › Gestion des utilisateurs</strong> : ouvrir l'ASC.
+              <ul>
+                <li>Sous <strong>Groupes &amp; privilèges</strong>, l'ajouter au groupe <strong>EARLY TESTER</strong>.</li>
+                <li>Remplir <strong>Groupes traités</strong> (Enfants, Adultes ou Les deux) et ses formations. Sans cela, l'application refuse d'ouvrir la prise en charge et affiche « Votre profil n'est pas complet ».</li>
+              </ul>
+            </li>
+            <li><strong>Configuration › Fonctionnalités par groupe</strong> : vérifier que <strong>Malariya Pi et Prise en charge (test paludisme IA)</strong> est limité à EARLY TESTER (ou ouvert à tous quand la validation est finie).</li>
+            <li><strong>Configuration › Stock de médicaments</strong> et <strong>Malariya Pi — Configuration</strong> : vérifier que le TDR et les antipaludiques (AL) sont reliés. L'application lit les ruptures dans le stock réel.</li>
+          </ol>
+          <h3>Sur le téléphone</h3>
+          <ol>
+            <li>Installer la dernière version d'OpenCareNet (1.0.1, build 29 ou plus).</li>
+            <li>Activer la <strong>localisation</strong> : l'écran d'accueil reste bloqué tant qu'elle est coupée.</li>
+            <li>Se connecter avec le compte de l'ASC, en ligne, et laisser la synchronisation finir.</li>
+            <li>Autoriser la <strong>caméra</strong> la première fois que l'application la demande (photo du TDR).</li>
+            <li>Vérifier que la carte <strong>Prise en charge</strong> apparaît sur l'accueil. Si elle manque : le compte n'est pas dans EARLY TESTER, ou le téléphone n'a pas encore synchronisé (<strong>Réglages › Synchroniser maintenant</strong>).</li>
+          </ol>
+          <p><strong>Matériel pour la formation</strong> : des TDR des marques de la liste de l'application (AdvDx Malaria Pf Ag (HRP-II), First Response Malaria Ag P.f (HRP2), First Response Malaria Ag pLDH/HRP2, Standard Q Malaria P.f/Pan Ag ; tout autre TDR passe par « Autre test »), une boîte de sécurité, et un accès régulier au réseau : la licence de l'IA se renouvelle en ligne (voir section 7).</p>
+
+          <h2 id="pas-a-pas">3. Pas à pas : soigner un malade et faire le TDR</h2>
+          <p>Le test de paludisme s'ouvre tout seul quand le parcours y arrive : l'ASC ne choisit jamais « Malariya Pi » dans un menu. Une question par écran ; on avance avec le bouton bleu, on revient avec <strong>Précédent</strong>.</p>
+          <h3>A. Le parcours jusqu'au test</h3>
+          <ol>
+            <li>Accueil › <strong>Prise en charge</strong> › <strong>Nouveau</strong> › <strong>Choisir le patient</strong> (ou <strong>Nouveau patient</strong> pour l'enregistrer).</li>
+            <li><strong>Symptômes</strong> : cocher tout ce qui s'applique (fièvre actuelle, fièvre dans les 3 derniers jours, toux, diarrhée, vomissements récents, autres signes de paludisme simple), ou <strong>Aucun ne s'applique</strong>.</li>
+            <li>Depuis quand : <strong>avant / après 24 h</strong>.</li>
+            <li><strong>Signes de danger</strong> : à regarder et à demander ; la liste dépend de l'âge.</li>
+            <li>Selon les réponses, l'application choisit la suite :
+              <ul>
+                <li>signe de danger <strong>sans</strong> fièvre › référence ;</li>
+                <li>fièvre, ou signes de paludisme simple › la branche paludisme ;</li>
+                <li>toux, diarrhée › leurs propres branches, en même temps que le paludisme.</li>
+              </ul>
+            </li>
+            <li>Branche paludisme : antécédents (traité pour paludisme dans les 28 derniers jours, pas d'amélioration sous traitement), puis le stock n'est demandé que si l'application ne le connaît pas.</li>
+          </ol>
+          <h3>B. Malariya Pi (s'ouvre automatiquement)</h3>
+          <ol>
+            <li>Il ne demande que ce qui manque : l'âge si le patient n'a pas de date de naissance, le sexe, la grossesse pour une femme de 11 ans ou plus. Les symptômes et signes de danger viennent du parcours.</li>
+            <li><strong>Choisir le TDR</strong> dans la liste, puis <strong>Confirmer le test</strong> (« Votre test ressemble-t-il à ceci ? »). Un TDR absent de la liste › <strong>Autre test</strong> (saisir son nom).</li>
+            <li><strong>Étiqueter le TDR</strong> : recto = identifiant du patient, initiale du prénom, nom ; verso = date. Ne rien écrire près de la fenêtre de résultat.</li>
+            <li><strong>Instructions de test</strong> : complètes la première fois, puis la version choisie par l'ASC. « Autre test » n'a ni instructions ni minuterie.</li>
+            <li><strong>Démarrer la minuterie</strong>. Pendant l'attente, l'ASC peut continuer les autres traitements du parcours ; le test reste dans <strong>Tests en cours</strong> et une notification « Test prêt » sonne à la fin. <strong>Ignorer la minuterie – Test terminé</strong> ne sert que si le temps est déjà écoulé.</li>
+            <li><strong>Prendre une photo</strong> : l'écran caméra d'Audere s'ouvre. Si la photo n'est pas assez nette, <strong>Reprendre la photo</strong>.</li>
+            <li><strong>Interpréter les résultats</strong> : l'ASC choisit <strong>sa propre lecture</strong> (positif, négatif, invalide), avant de voir celle de l'IA.</li>
+            <li><strong>Réviser l'interprétation</strong> : l'encadré de l'IA dit « <strong>Concordant car</strong> … », « <strong>Discordant car</strong> … » ou « Impossible à lire ». En cas de désaccord, regarder de nouveau le TDR ; l'ASC peut corriger sa lecture. <strong>C'est la lecture de l'ASC qui compte.</strong></li>
+            <li><strong>Traitement et étapes suivantes</strong>, selon le résultat et la logique d'Enabel :
+              <ul>
+                <li>poids (facultatif : sert à sortir du stock la plaquette d'AL du bon poids) ;</li>
+                <li><strong>AL fourni ?</strong> Si l'ASC ne suit pas la recommandation (AL à un négatif, pas d'AL à un positif), l'application demande la raison ;</li>
+                <li>signes de pneumonie › ouvre la branche toux du parcours ;</li>
+                <li>référence : centre de santé, dose pré-transfert (suppositoire) quand elle est recommandée, et le <strong>code de référence</strong> à donner au patient et à noter sur le registre papier ;</li>
+                <li>test invalide : refaire avec une nouvelle cassette ; s'il reste invalide, référer.</li>
+              </ul>
+            </li>
+            <li>Malariya Pi se ferme seul et le parcours reprend (traitements, conseils, suivi).</li>
+          </ol>
+          <div class="note"><strong>Abandonner</strong> un test efface ce qui a été saisi pour ce test : à n'utiliser que si le test n'a pas été fait.</div>
+
+          <h2 id="resultats">4. Consulter les résultats</h2>
+          <p>Tout se retrouve dans <strong>Prise en charge</strong>, qui s'ouvre depuis la carte de l'accueil. La carte compte déjà les suivis du jour, les parcours en cours et les tests prêts à photographier.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Où</th><th>Ce qu'on y trouve</th></tr></thead>
+              <tbody>
+                <tr><td><strong>À revoir aujourd'hui</strong></td><td>Les patients à revoir après 2 à 3 jours (« Traité il y a … jours », « en retard ») ; un appui ouvre directement leur suivi</td></tr>
+                <tr><td><strong>En cours</strong></td><td>Les parcours pas finis, dont ceux qui attendent la minuterie d'un TDR : <strong>Reprendre</strong> ouvre le test là où il s'est arrêté</td></tr>
+                <tr><td><strong>Terminé</strong></td><td>Les parcours finis, filtrables par date et par patient. Le détail montre le résumé de Malariya Pi : test, résultat, AL fourni, référé, code de référence</td></tr>
+                <tr><td><strong>Références</strong></td><td>Les références envoyées au centre de santé, avec leur code, et les contre-références reçues</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Le <strong>code de référence</strong> (12 caractères) résume le patient, ses signes et le résultat du test. Le centre de santé le décode avec Malariya Pi / Open Clinic : l'ASC le donne au patient et le recopie sur le registre papier.</p>
+          <p>Les données des patients restent sur le téléphone de l'ASC. Le serveur ne reçoit des tests de paludisme qu'une version <strong>anonymisée</strong> (sans nom, sans identifiant du patient, sans texte libre) pour le tableau de bord.</p>
+
+          <h2 id="tableaux">5. Les tableaux de bord</h2>
+          <p>Le tableau de bord se trouve dans l'administration : <strong>Santé communautaire › Paludisme (Malariya Pi)</strong>. Chacun ne voit que son unité et celles en dessous (un superviseur de CDS voit ses ASC, le district voit ses CDS).</p>
+          <p><strong>Filtres</strong> (en haut) : la période (7, 30, 90 jours, Tout, ou deux dates) et l'unité, à n'importe quel niveau. L'onglet Fièvre a en plus un filtre « avec / sans fièvre ».</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Onglet</th><th>Ce qu'il montre</th></tr></thead>
+              <tbody>
+                <tr><td>Vue d'ensemble</td><td>Visites et tests par jour, visites par unité, heures de travail, version de l'application par ASC, parcours des visites</td></tr>
+                <tr><td>Résultats des tests</td><td>Résultats rapportés, <strong>taux de positivité (TPR)</strong>, photos rejetées, <strong>accord IA / ASC</strong> et le tableau lecture de l'IA contre lecture de l'ASC</td></tr>
+                <tr><td>Démographie</td><td>Sexe, grossesse, âge, carte des visites (carrés d'environ 2 km, jamais un ménage)</td></tr>
+                <tr><td>Fièvre</td><td>Résultats selon la fièvre, les signes cliniques et les signes de danger</td></tr>
+                <tr><td>Détails des tests</td><td><strong>TDR utilisés</strong> (marque, modèle), TDR choisi = TDR détecté par l'IA, minuterie ignorée, photos par test</td></tr>
+                <tr><td>Stock</td><td>Ruptures de TDR et d'antipaludique signalées</td></tr>
+                <tr><td><strong>Par ASC</strong></td><td>Tests, TPR et accord IA / ASC de chaque ASC, ASC à superviser, respect des directives</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Les indicateurs de l'onglet Par ASC</h3>
+          <ul>
+            <li><strong>Test</strong> : une visite où l'ASC a saisi un résultat. <strong>TPR</strong> = positifs ÷ (positifs + négatifs) ; les invalides ne comptent pas.</li>
+            <li><strong>Accord IA / ASC</strong> : part des tests où l'IA et l'ASC lisent la même chose. Les photos illisibles par l'IA ne sont pas comparées.</li>
+            <li><strong>À superviser</strong> : au moins 3 désaccords avec l'IA sur la période <strong>et</strong> un taux d'accord inférieur à celui de l'ensemble. Ces ASC sont en tête du tableau : c'est la liste pour la supervision ciblée.</li>
+            <li><strong>Respect des directives</strong> : la part des positifs non référés qui ont reçu un antipaludique (directive : traiter), et la part des négatifs qui en ont reçu un (directive : ne pas traiter). Par ASC, les colonnes « Positifs sans antipaludique » et « Négatifs avec antipaludique » comptent ces écarts ; l'ASC en a saisi la raison dans l'application.</li>
+          </ul>
+          <p>Un désaccord n'est pas forcément une erreur de l'ASC : l'IA peut se tromper. Le superviseur regarde avec l'ASC comment il lit les TDR.</p>
+
+          <h2 id="synchronisation">6. Synchronisation des données</h2>
+          <p>L'ASC travaille hors ligne : tout est enregistré sur le téléphone et part dès qu'il y a du réseau. Rien n'est perdu si la synchronisation échoue ; elle reprend à la suivante.</p>
+          <p><strong>Quand</strong> : à la connexion, et sur demande dans <strong>Réglages › Synchroniser maintenant</strong> (la date de la dernière synchronisation y est affichée). Il faut la faire au moins une fois par semaine, et avant la fin du mois pour le rapport.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Donnée</th><th>Va vers</th><th>Comment</th></tr></thead>
+              <tbody>
+                <tr><td>Tests de paludisme, version anonymisée</td><td>Serveur OpenCareNet (tableau de bord)</td><td>À chaque synchronisation</td></tr>
+                <tr><td>Références</td><td>Serveur, puis le centre de santé</td><td>À chaque synchronisation ; les contre-références reviennent par le même chemin</td></tr>
+                <tr><td>Rapport mensuel (dont les résultats de Malariya Pi)</td><td>DHIS2, par le serveur</td><td>L'ASC l'envoie depuis <strong>Rapports</strong>. Hors ligne, il attend et part à la synchronisation suivante ; s'il change après l'envoi, il est renvoyé automatiquement</td></tr>
+                <tr><td>Stock</td><td>Serveur</td><td>À chaque synchronisation</td></tr>
+                <tr><td>Test terminé et sa dernière photo</td><td>Audere</td><td>En arrière-plan, dès que le téléphone a internet, même application fermée</td></tr>
+                <tr><td>Formulaires, parcours, textes, fonctionnalités</td><td>Du serveur vers le téléphone</td><td>À chaque synchronisation</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Ce qui part chez Audere ne contient ni nom ni identifiant du patient en clair (seulement une empreinte chiffrée), seulement le test, ses résultats et la photo du TDR.</p>
+          <p>Si des tests attendent depuis plus d'un jour d'être envoyés à Audere, l'accueil affiche un bandeau : il suffit de connecter le téléphone à internet.</p>
+
+          <h2 id="depannage">7. Dépannage</h2>
+          <p>La plupart des problèmes se règlent en synchronisant, en activant la localisation, ou en connectant le téléphone à internet.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ce que l'ASC voit</th><th>Cause</th><th>Que faire</th></tr></thead>
+              <tbody>
+                <tr><td>Pas de carte <strong>Prise en charge</strong> sur l'accueil</td><td>Compte hors du groupe EARLY TESTER, ou pas encore synchronisé</td><td>Vérifier le groupe dans l'administration, puis <strong>Synchroniser maintenant</strong></td></tr>
+                <tr><td>« Votre profil n'est pas complet »</td><td>Groupes traités ou formations non saisis</td><td>Le superviseur complète le profil dans <strong>Gestion des utilisateurs</strong>, puis l'ASC synchronise</td></tr>
+                <tr><td>« Le parcours … n'est pas encore disponible sur ce téléphone »</td><td>Parcours pas encore reçu</td><td>Synchroniser ; s'il manque toujours, vérifier le parcours dans l'administration</td></tr>
+                <tr><td>L'accueil reste bloqué sur la localisation</td><td>Localisation coupée ou refusée</td><td><strong>Activer la localisation</strong> / <strong>Autoriser la localisation</strong></td></tr>
+                <tr><td>« L'autorisation d'utiliser la caméra est nécessaire … »</td><td>Caméra refusée</td><td>L'activer dans les paramètres de l'application</td></tr>
+                <tr><td>« La licence de lecture des tests par l'IA a expiré … »</td><td>Le téléphone n'a pas eu internet depuis trop longtemps</td><td>Le connecter à internet, attendre un peu, réessayer la photo</td></tr>
+                <tr><td>« La licence … n'est pas valide sur ce téléphone »</td><td>Problème de licence de l'application</td><td>Prévenir le superviseur, qui remonte à l'équipe technique</td></tr>
+                <tr><td>« La photo n'a pas pu être prise. Réessayez. »</td><td>Échec de l'appareil photo</td><td>Réessayer ; vérifier la lumière et que la cassette est entière dans le cadre</td></tr>
+                <tr><td><strong>Reprendre la photo</strong> (photo pas assez claire)</td><td>Flou, reflet, ombre, TDR mal cadré</td><td>Plus de lumière, sans reflet, tenir le téléphone droit au-dessus du TDR</td></tr>
+                <tr><td>Bandeau « Des tests de paludisme attendent … d'être envoyés à Audere »</td><td>Pas d'internet depuis plus d'un jour</td><td>Connecter à internet : l'envoi se fait tout seul</td></tr>
+                <tr><td>« Reconnectez-vous »</td><td>La session a expiré</td><td>Se reconnecter avec son compte ; les données restent sur le téléphone</td></tr>
+                <tr><td>Un test reste dans <strong>En cours</strong></td><td>Minuterie pas finie, ou test pas terminé</td><td><strong>Reprendre</strong> : le test repart où il s'était arrêté</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note"><strong>À retenir pour les ASC</strong> : c'est leur lecture qui décide ; l'IA est une deuxième paire d'yeux. Un résultat discordant demande de regarder de nouveau le TDR, pas d'obéir à l'IA.</div>
+          <p>Questions sur ce manuel : <a href="mailto:info.donexa@gmail.com?subject=Manuel%20du%20formateur%20OpenCareNet">info.donexa@gmail.com</a>.</p>
+        </article>
+        <aside class="toc" aria-label="Sommaire">
+          <p>Sommaire</p>
+          <a href="#outil">1. L'outil intégré</a>
+          <a href="#avant">2. Avant la formation</a>
+          <a href="#pas-a-pas">3. Pas à pas</a>
+          <a href="#resultats">4. Consulter les résultats</a>
+          <a href="#tableaux">5. Les tableaux de bord</a>
+          <a href="#synchronisation">6. Synchronisation</a>
+          <a href="#depannage">7. Dépannage</a>
+        </aside>
+      </div>
+    </section>

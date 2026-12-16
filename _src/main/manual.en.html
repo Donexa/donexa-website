@@ -1,0 +1,187 @@
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Donexa</a> › <a href="/opencarenet/">OpenCarenet CHE</a> › Trainer manual</p>
+        <h1>Trainer manual: Malariya Pi in OpenCareNet</h1>
+        <p class="lead">For the trainers of community health workers (CHWs). Updated 16 December 2026, for OpenCareNet 1.0.1 (build 29). The app is in French and Kirundi: the screen and button names below are given as the app shows them in French.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc">
+        <article class="prose">
+          <h2 id="tool">1. The integrated tool</h2>
+          <p>Malariya Pi is no longer a separate app: the malaria test assisted by Audere's AI is done <strong>inside OpenCareNet</strong>, while caring for a sick patient. The CHW enters the information once; it serves the treatment, the referral, the DHIS2 report and the dashboard.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Part</th><th>Who uses it</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>Care walk « Soigner dans la communauté » (card <strong>Prise en charge</strong>)</td><td>CHW</td><td>Symptoms, danger signs, then treatment of malaria, cough and diarrhoea, and the follow-up after 2 to 3 days</td></tr>
+                <tr><td>Malariya Pi (inside the care walk)</td><td>CHW</td><td>Choice of RDT, instructions, timer, photo, AI reading, CHW reading, treatment or referral with a code</td></tr>
+                <tr><td>Dashboard « Paludisme (Malariya Pi) »</td><td>Supervisors, district, Enabel, PNLP</td><td>Tests, positivity rate, AI / CHW agreement, CHWs to supervise, adherence to guidelines, stock</td></tr>
+                <tr><td>Monthly DHIS2 report</td><td>Sent from the app</td><td>Malariya Pi's results count in the monthly form's indicators</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The AI reads the photo of the RDT <strong>on the phone</strong>, without internet. It does not replace the CHW: the CHW's reading always decides the treatment.</p>
+          <p>During the validation phase, Malariya Pi and the <strong>Prise en charge</strong> card are visible only to accounts in the <strong>EARLY TESTER</strong> group (see section 2).</p>
+
+          <h2 id="before">2. Before the training</h2>
+          <p>A CHW sees Malariya Pi only if their account is complete, in the right group, and synced. Do this in the administration (oche.donexa.org), then on each phone.</p>
+          <h3>In the administration</h3>
+          <ol>
+            <li><strong>Organisation › Gestion des utilisateurs</strong> (user management): open the CHW.
+              <ul>
+                <li>Under <strong>Groupes &amp; privilèges</strong>, add them to the <strong>EARLY TESTER</strong> group.</li>
+                <li>Fill in <strong>Groupes traités</strong> (Enfants, Adultes or Les deux: children, adults or both) and their trainings. Without this, the app refuses to open the care walk and shows « Votre profil n'est pas complet » (your profile is not complete).</li>
+              </ul>
+            </li>
+            <li><strong>Configuration › Fonctionnalités par groupe</strong> (features by group): check that <strong>Malariya Pi et Prise en charge (test paludisme IA)</strong> is limited to EARLY TESTER (or open to all once validation is over).</li>
+            <li><strong>Configuration › Stock de médicaments</strong> and <strong>Malariya Pi — Configuration</strong>: check that the RDT and the antimalarials (AL) are linked. The app reads stock-outs from the real stock.</li>
+          </ol>
+          <h3>On the phone</h3>
+          <ol>
+            <li>Install the latest version of OpenCareNet (1.0.1, build 29 or later).</li>
+            <li>Turn on <strong>location</strong>: the home screen stays blocked while it is off.</li>
+            <li>Sign in with the CHW's account, online, and let the sync finish.</li>
+            <li>Allow the <strong>camera</strong> the first time the app asks (photo of the RDT).</li>
+            <li>Check that the <strong>Prise en charge</strong> card shows on the home screen. If it is missing: the account is not in EARLY TESTER, or the phone has not synced yet (<strong>Réglages › Synchroniser maintenant</strong>).</li>
+          </ol>
+          <p><strong>Training material</strong>: RDTs of the brands in the app's list (AdvDx Malaria Pf Ag (HRP-II), First Response Malaria Ag P.f (HRP2), First Response Malaria Ag pLDH/HRP2, Standard Q Malaria P.f/Pan Ag; any other RDT goes through « Autre test »), a safety box, and regular network access: the AI licence renews online (see section 7).</p>
+
+          <h2 id="step-by-step">3. Step by step: treating a patient and doing the RDT</h2>
+          <p>The malaria test opens by itself when the care walk reaches it: the CHW never picks « Malariya Pi » from a menu. One question per screen; move on with the blue button, go back with <strong>Précédent</strong>.</p>
+          <h3>A. The care walk up to the test</h3>
+          <ol>
+            <li>Home › <strong>Prise en charge</strong> › <strong>Nouveau</strong> › <strong>Choisir le patient</strong> (or <strong>Nouveau patient</strong> to register them).</li>
+            <li><strong>Symptômes</strong> (symptoms): tick all that apply (fever now, fever in the last 3 days, cough, diarrhoea, recent vomiting, other signs of uncomplicated malaria), or <strong>Aucun ne s'applique</strong> (none apply).</li>
+            <li>Since when: <strong>before / after 24 h</strong>.</li>
+            <li><strong>Signes de danger</strong> (danger signs): to look at and to ask; the list depends on age.</li>
+            <li>From the answers, the app chooses what comes next:
+              <ul>
+                <li>danger sign <strong>without</strong> fever › referral;</li>
+                <li>fever, or signs of uncomplicated malaria › the malaria branch;</li>
+                <li>cough, diarrhoea › their own branches, alongside malaria.</li>
+              </ul>
+            </li>
+            <li>Malaria branch: history (treated for malaria in the last 28 days, no improvement under treatment); then stock is asked only if the app doesn't know it.</li>
+          </ol>
+          <h3>B. Malariya Pi (opens automatically)</h3>
+          <ol>
+            <li>It asks only for what is missing: age if the patient has no date of birth, sex, pregnancy for a woman aged 11 or more. Symptoms and danger signs come from the care walk.</li>
+            <li><strong>Choisir le TDR</strong> (choose the RDT) from the list, then <strong>Confirmer le test</strong> (« Votre test ressemble-t-il à ceci ? »: does your test look like this?). An RDT not in the list › <strong>Autre test</strong> (type its name).</li>
+            <li><strong>Label the RDT</strong>: front = patient ID, first-name initial, last name; back = date. Write nothing near the result window.</li>
+            <li><strong>Instructions de test</strong>: complete the first time, then the version the CHW chooses. « Autre test » has no instructions and no timer.</li>
+            <li><strong>Démarrer la minuterie</strong> (start the timer). While waiting, the CHW can go on with the care walk's other treatments; the test stays in <strong>Tests en cours</strong> (tests in progress) and a « Test prêt » (test ready) notification rings at the end. <strong>Ignorer la minuterie – Test terminé</strong> is only for when the time has already passed.</li>
+            <li><strong>Prendre une photo</strong> (take a photo): Audere's camera screen opens. If the photo is not sharp enough, <strong>Reprendre la photo</strong> (retake).</li>
+            <li><strong>Interpréter les résultats</strong>: the CHW chooses <strong>their own reading</strong> (positive, negative, invalid), before seeing the AI's.</li>
+            <li><strong>Réviser l'interprétation</strong> (review): the AI box says « <strong>Concordant car</strong> … » (agrees because…), « <strong>Discordant car</strong> … » (disagrees because…) or « Impossible à lire » (cannot be read). If they disagree, look at the RDT again; the CHW can correct their reading. <strong>The CHW's reading is what counts.</strong></li>
+            <li><strong>Treatment and next steps</strong>, according to the result and Enabel's logic:
+              <ul>
+                <li>weight (optional: used to take the AL pack of the right weight out of stock);</li>
+                <li><strong>AL fourni ?</strong> (AL given?) If the CHW does not follow the recommendation (AL for a negative, no AL for a positive), the app asks why;</li>
+                <li>signs of pneumonia › opens the care walk's cough branch;</li>
+                <li>referral: health centre, pre-referral dose (suppository) when it is recommended, and the <strong>referral code</strong> to give to the patient and to write in the paper register;</li>
+                <li>invalid test: repeat with a new cassette; if it stays invalid, refer.</li>
+              </ul>
+            </li>
+            <li>Malariya Pi closes by itself and the care walk resumes (treatments, advice, follow-up).</li>
+          </ol>
+          <div class="note"><strong>Abandonner</strong> (abandon) a test erases what was entered for that test: use it only if the test was not done.</div>
+
+          <h2 id="results">4. Looking up results</h2>
+          <p>Everything is in <strong>Prise en charge</strong>, opened from the home card. The card already counts today's follow-ups, the care walks in progress and the tests ready to photograph.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Where</th><th>What you find there</th></tr></thead>
+              <tbody>
+                <tr><td><strong>À revoir aujourd'hui</strong> (to see today)</td><td>Patients to see again after 2 to 3 days (« Traité il y a … jours », « en retard »); one tap opens their follow-up</td></tr>
+                <tr><td><strong>En cours</strong> (in progress)</td><td>Unfinished care walks, including those waiting for an RDT timer: <strong>Reprendre</strong> (resume) opens the test where it stopped</td></tr>
+                <tr><td><strong>Terminé</strong> (finished)</td><td>Finished care walks, filtered by date and patient. The detail shows Malariya Pi's summary: test, result, AL given, referred, referral code</td></tr>
+                <tr><td><strong>Références</strong></td><td>Referrals sent to the health centre, with their code, and the counter-referrals received</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The <strong>referral code</strong> (12 characters) sums up the patient, their signs and the test result. The health centre decodes it with Malariya Pi / Open Clinic: the CHW gives it to the patient and copies it into the paper register.</p>
+          <p>Patient data stays on the CHW's phone. The server receives only a <strong>de-identified</strong> version of malaria tests (no name, no patient ID, no free text) for the dashboard.</p>
+
+          <h2 id="dashboards">5. The dashboards</h2>
+          <p>The dashboard is in the administration: <strong>Santé communautaire › Paludisme (Malariya Pi)</strong>. Each user sees only their unit and those below it (a health-centre supervisor sees their CHWs, the district sees its health centres).</p>
+          <p><strong>Filters</strong> (at the top): the period (7, 30, 90 days, All, or two dates) and the unit, at any level. The Fièvre (fever) tab also has a « with / without fever » filter.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tab</th><th>What it shows</th></tr></thead>
+              <tbody>
+                <tr><td>Vue d'ensemble (overview)</td><td>Visits and tests per day, visits per unit, working hours, app version per CHW, path of the visits</td></tr>
+                <tr><td>Résultats des tests (test results)</td><td>Reported results, <strong>test positivity rate (TPR)</strong>, rejected photos, <strong>AI / CHW agreement</strong> and the table of AI reading against CHW reading</td></tr>
+                <tr><td>Démographie</td><td>Sex, pregnancy, age, map of the visits (squares of about 2 km, never a household)</td></tr>
+                <tr><td>Fièvre (fever)</td><td>Results by fever, clinical signs and danger signs</td></tr>
+                <tr><td>Détails des tests (test details)</td><td><strong>RDTs used</strong> (brand, model), RDT chosen = RDT detected by the AI, timer skipped, photos per test</td></tr>
+                <tr><td>Stock</td><td>Reported RDT and antimalarial stock-outs</td></tr>
+                <tr><td><strong>Par ASC</strong> (per CHW)</td><td>Tests, TPR and AI / CHW agreement of each CHW, CHWs to supervise, adherence to guidelines</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>The indicators of the Par ASC tab</h3>
+          <ul>
+            <li><strong>Test</strong>: a visit where the CHW entered a result. <strong>TPR</strong> = positives ÷ (positives + negatives); invalid tests don't count.</li>
+            <li><strong>AI / CHW agreement</strong>: the share of tests where the AI and the CHW read the same thing. Photos the AI could not read are not compared.</li>
+            <li><strong>À superviser</strong> (to supervise): at least 3 disagreements with the AI in the period <strong>and</strong> an agreement rate below the overall one. These CHWs are at the top of the table: it is the list for targeted supervision.</li>
+            <li><strong>Adherence to guidelines</strong>: the share of non-referred positives who received an antimalarial (guideline: treat), and the share of negatives who received one (guideline: don't treat). Per CHW, the columns « Positifs sans antipaludique » and « Négatifs avec antipaludique » count these departures; the CHW entered the reason in the app.</li>
+          </ul>
+          <p>A disagreement is not necessarily the CHW's mistake: the AI can be wrong. The supervisor looks with the CHW at how they read RDTs.</p>
+
+          <h2 id="sync">6. Data synchronisation</h2>
+          <p>The CHW works offline: everything is saved on the phone and leaves as soon as there is a network. Nothing is lost if a sync fails; it resumes at the next one.</p>
+          <p><strong>When</strong>: at sign-in, and on request in <strong>Réglages › Synchroniser maintenant</strong> (the date of the last sync is shown there). Do it at least once a week, and before the end of the month for the report.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Goes to</th><th>How</th></tr></thead>
+              <tbody>
+                <tr><td>Malaria tests, de-identified</td><td>OpenCareNet server (dashboard)</td><td>At each sync</td></tr>
+                <tr><td>Referrals</td><td>Server, then the health centre</td><td>At each sync; counter-referrals come back the same way</td></tr>
+                <tr><td>Monthly report (including Malariya Pi's results)</td><td>DHIS2, through the server</td><td>The CHW sends it from <strong>Rapports</strong>. Offline, it waits and leaves at the next sync; if it changes after sending, it is sent again automatically</td></tr>
+                <tr><td>Stock</td><td>Server</td><td>At each sync</td></tr>
+                <tr><td>Finished test and its last photo</td><td>Audere</td><td>In the background, as soon as the phone has internet, even with the app closed</td></tr>
+                <tr><td>Forms, care walks, texts, features</td><td>From the server to the phone</td><td>At each sync</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>What goes to Audere contains no name and no patient ID in clear (only a hashed fingerprint): only the test, its results and the photo of the RDT.</p>
+          <p>If tests have been waiting for more than a day to be sent to Audere, the home screen shows a banner: just connect the phone to the internet.</p>
+
+          <h2 id="troubleshooting">7. Troubleshooting</h2>
+          <p>Most problems are solved by syncing, turning on location, or connecting the phone to the internet.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>What the CHW sees</th><th>Cause</th><th>What to do</th></tr></thead>
+              <tbody>
+                <tr><td>No <strong>Prise en charge</strong> card on the home screen</td><td>Account not in the EARLY TESTER group, or not synced yet</td><td>Check the group in the administration, then <strong>Synchroniser maintenant</strong></td></tr>
+                <tr><td>« Votre profil n'est pas complet »</td><td>Groups treated or trainings not entered</td><td>The supervisor completes the profile in <strong>Gestion des utilisateurs</strong>, then the CHW syncs</td></tr>
+                <tr><td>« Le parcours … n'est pas encore disponible sur ce téléphone »</td><td>Care walk not received yet</td><td>Sync; if it is still missing, check the care walk in the administration</td></tr>
+                <tr><td>The home screen stays blocked on location</td><td>Location off or refused</td><td><strong>Activer la localisation</strong> / <strong>Autoriser la localisation</strong></td></tr>
+                <tr><td>« L'autorisation d'utiliser la caméra est nécessaire … »</td><td>Camera refused</td><td>Allow it in the app's settings</td></tr>
+                <tr><td>« La licence de lecture des tests par l'IA a expiré … »</td><td>The phone has had no internet for too long</td><td>Connect it to the internet, wait a little, try the photo again</td></tr>
+                <tr><td>« La licence … n'est pas valide sur ce téléphone »</td><td>A problem with the app's licence</td><td>Tell the supervisor, who reports it to the technical team</td></tr>
+                <tr><td>« La photo n'a pas pu être prise. Réessayez. »</td><td>The camera failed</td><td>Try again; check the light and that the whole cassette is in the frame</td></tr>
+                <tr><td><strong>Reprendre la photo</strong> (photo not clear enough)</td><td>Blur, glare, shadow, RDT badly framed</td><td>More light, no glare, hold the phone straight above the RDT</td></tr>
+                <tr><td>Banner « Des tests de paludisme attendent … d'être envoyés à Audere »</td><td>No internet for more than a day</td><td>Connect to the internet: sending happens by itself</td></tr>
+                <tr><td>« Reconnectez-vous »</td><td>The session has expired</td><td>Sign in again with the account; the data stays on the phone</td></tr>
+                <tr><td>A test stays in <strong>En cours</strong></td><td>Timer not finished, or test not completed</td><td><strong>Reprendre</strong>: the test restarts where it stopped</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note"><strong>Key message for CHWs</strong>: their reading decides; the AI is a second pair of eyes. A disagreeing result means looking at the RDT again, not obeying the AI.</div>
+          <p>Questions about this manual: <a href="mailto:info.donexa@gmail.com?subject=OpenCareNet%20trainer%20manual">info.donexa@gmail.com</a>.</p>
+        </article>
+        <aside class="toc" aria-label="Contents">
+          <p>Contents</p>
+          <a href="#tool">1. The integrated tool</a>
+          <a href="#before">2. Before the training</a>
+          <a href="#step-by-step">3. Step by step</a>
+          <a href="#results">4. Looking up results</a>
+          <a href="#dashboards">5. The dashboards</a>
+          <a href="#sync">6. Synchronisation</a>
+          <a href="#troubleshooting">7. Troubleshooting</a>
+        </aside>
+      </div>
+    </section>

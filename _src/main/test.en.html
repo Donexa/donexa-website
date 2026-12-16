@@ -1,0 +1,81 @@
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Donexa</a> › <a href="/opencarenet/">OpenCarenet CHE</a> › Test guide</p>
+        <h1>Test guide: OpenCareNet and Malariya Pi</h1>
+        <p class="lead">For the Enabel, Audere and health programme teams testing the validation version of OpenCareNet before it goes out to CHWs. Updated 16 December 2026.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc">
+        <article class="prose">
+          <div class="note"><strong>In short:</strong> install the test version from Google Play, sign in with the test account Donexa sent you, run the scenarios in section 4 with real RDTs, and send feedback with the app's « Donner mon avis » button. The app is in French and Kirundi; screen and button names are given as the app shows them.</div>
+
+          <h2 id="en-need">1. What you need</h2>
+          <ul>
+            <li>An <strong>Android phone</strong> with a camera, signed in with the Google account whose address you gave Donexa.</li>
+            <li>The Google Play <strong>internal test invitation</strong> and an <strong>OpenCareNet test account</strong> (username and password). Donexa sends them to you personally; they are never on this page.</li>
+            <li><strong>Malaria RDTs</strong>, preferably from the app's list (AdvDx Malaria Pf Ag (HRP-II), First Response Malaria Ag P.f (HRP2), First Response Malaria Ag pLDH/HRP2, Standard Q Malaria P.f/Pan Ag). The AI reads a photo of a real cassette.</li>
+            <li>Internet for the first sign-in and for syncing.</li>
+          </ul>
+
+          <h2 id="en-install">2. Install the test version</h2>
+          <ol>
+            <li>On the phone, open the <strong>invitation link</strong> from Donexa, with the invited Google account.</li>
+            <li>Accept to become a tester, then open the Google Play page of <strong>OpenCarenet CHE</strong> and install it.</li>
+            <li>If OpenCarenet CHE is already installed from Google Play, the test version arrives as an <strong>update</strong>.</li>
+          </ol>
+
+          <h2 id="en-start">3. First start</h2>
+          <ol>
+            <li>Turn on <strong>location</strong>: the home screen stays blocked while it is off.</li>
+            <li>Sign in with your test account, online, and let the sync finish.</li>
+            <li>Allow the <strong>camera</strong> when the app asks.</li>
+            <li>Check that the <strong>Prise en charge</strong> card shows on the home screen. If not: <strong>Réglages › Synchroniser maintenant</strong>, then tell Donexa if it is still missing.</li>
+          </ol>
+          <p>The full test flow is described step by step in the <a href="/opencarenet/manuel-formateur/#step-by-step">trainer manual</a>.</p>
+
+          <h2 id="en-scenarios">4. Scenarios to test</h2>
+          <p>Start each one from Home › <strong>Prise en charge</strong> › <strong>Nouveau</strong>, with a made-up patient. Run the ones your RDTs allow.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Scenario</th><th>What to check</th></tr></thead>
+              <tbody>
+                <tr><td>1. Child with fever, no danger sign, positive RDT</td><td>The test opens by itself; timer; photo; your reading, then the AI's; the app offers AL and the care walk resumes</td></tr>
+                <tr><td>2. Fever, negative RDT</td><td>No AL offered; if you give it anyway, the app asks why</td></tr>
+                <tr><td>3. Fever with a danger sign</td><td>Referral: health centre, pre-referral dose when recommended, 12-character referral code. <strong>Tell Donexa first</strong> (see section 5)</td></tr>
+                <tr><td>4. A reading different from the AI's</td><td>The box says « Discordant car … » and you can change your reading</td></tr>
+                <tr><td>5. Invalid test</td><td>The app asks to repeat with a new cassette, then to refer if it stays invalid</td></tr>
+                <tr><td>6. Leave during the timer</td><td>The test stays in <strong>Tests en cours</strong>; the « Test prêt » notification rings; <strong>Reprendre</strong> resumes at the right step</td></tr>
+                <tr><td>7. A whole test offline (airplane mode)</td><td>Everything works without network; once back online, the test is sent with no action from you</td></tr>
+                <tr><td>8. Kirundi texts</td><td>Switch the language and note any text that is wrong or unclear</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="en-rules">5. Rules during the test</h2>
+          <ul>
+            <li><strong>Don't send the monthly report</strong> (<strong>Rapports</strong> screen): it would go to the national DHIS2. Nothing is sent until it is sent once.</li>
+            <li><strong>Tell Donexa before testing a referral</strong>: it really reaches the chosen health centre, which can't tell it is a test.</li>
+            <li>Use <strong>made-up patients</strong>, never a real person's name.</li>
+            <li>Each finished test and its photo are <strong>sent to Audere</strong>, like a real test.</li>
+            <li>Your tests show, de-identified, on OpenCareNet's <strong>malaria dashboard</strong>, under your test account's unit.</li>
+          </ul>
+
+          <h2 id="en-feedback">6. Sending feedback</h2>
+          <ol>
+            <li>In the app, tap <strong>Donner mon avis</strong> (speech-bubble icon, top of the screen) on the screen concerned. Pick what is wrong (hard to understand, wrong or not working, slow, something else) and add a few words. It is sent at the next sync, with the screen's name.</li>
+            <li>For anything longer, or with screenshots, write to <a href="mailto:info.donexa@gmail.com?subject=OpenCareNet%20test">info.donexa@gmail.com</a> with the subject « OpenCareNet test »: phone model, screen, what you did, what you expected and what happened.</li>
+          </ol>
+        </article>
+        <aside class="toc" aria-label="Contents">
+          <p>Contents</p>
+          <a href="#en-need">1. What you need</a>
+          <a href="#en-install">2. Install</a>
+          <a href="#en-start">3. First start</a>
+          <a href="#en-scenarios">4. Scenarios</a>
+          <a href="#en-rules">5. Rules</a>
+          <a href="#en-feedback">6. Feedback</a>
+        </aside>
+      </div>
+    </section>

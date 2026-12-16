@@ -1,0 +1,81 @@
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Donexa</a> › <a href="/opencarenet/">OpenCarenet CHE</a> › Guide de test</p>
+        <h1>Guide de test : OpenCareNet et Malariya Pi</h1>
+        <p class="lead">Pour les équipes d'Enabel, d'Audere et du programme de santé qui testent la version de validation d'OpenCareNet avant sa diffusion aux ASC. Mis à jour le 16 décembre 2026.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc">
+        <article class="prose">
+          <div class="note"><strong>En bref :</strong> installez la version de test depuis Google Play, connectez-vous avec le compte de test que Donexa vous a envoyé, faites les scénarios de la section 4 avec de vrais TDR, et envoyez vos retours avec le bouton « Donner mon avis » de l'application.</div>
+
+          <h2 id="fr-avant">1. Ce qu'il vous faut</h2>
+          <ul>
+            <li>Un <strong>téléphone Android</strong> avec appareil photo, connecté au compte Google dont vous avez donné l'adresse à Donexa.</li>
+            <li>L'<strong>invitation au test interne</strong> de Google Play, et un <strong>compte de test OpenCareNet</strong> (nom d'utilisateur et mot de passe). Donexa vous les envoie personnellement ; ils ne figurent jamais sur cette page.</li>
+            <li>Des <strong>TDR de paludisme</strong> de préférence parmi ceux de la liste de l'application (AdvDx Malaria Pf Ag (HRP-II), First Response Malaria Ag P.f (HRP2), First Response Malaria Ag pLDH/HRP2, Standard Q Malaria P.f/Pan Ag). L'IA lit la photo d'une vraie cassette.</li>
+            <li>Une connexion internet pour la première connexion et pour la synchronisation.</li>
+          </ul>
+
+          <h2 id="fr-installer">2. Installer la version de test</h2>
+          <ol>
+            <li>Sur le téléphone, ouvrez le <strong>lien d'invitation</strong> reçu de Donexa, avec le compte Google invité.</li>
+            <li>Acceptez de devenir testeur, puis ouvrez la page Google Play d'<strong>OpenCarenet CHE</strong> et installez-la.</li>
+            <li>Si OpenCarenet CHE est déjà installée depuis Google Play, la version de test arrive comme une <strong>mise à jour</strong>.</li>
+          </ol>
+
+          <h2 id="fr-demarrer">3. Premier démarrage</h2>
+          <ol>
+            <li>Activez la <strong>localisation</strong> : l'accueil reste bloqué tant qu'elle est coupée.</li>
+            <li>Connectez-vous avec votre compte de test, en ligne, et laissez la synchronisation finir.</li>
+            <li>Autorisez la <strong>caméra</strong> quand l'application la demande.</li>
+            <li>Vérifiez que la carte <strong>Prise en charge</strong> apparaît sur l'accueil. Si elle manque : <strong>Réglages › Synchroniser maintenant</strong>, puis prévenez Donexa si elle manque toujours.</li>
+          </ol>
+          <p>Le déroulé complet d'un test est décrit pas à pas dans le <a href="/opencarenet/manuel-formateur/#pas-a-pas">manuel du formateur</a>.</p>
+
+          <h2 id="fr-scenarios">4. Les scénarios à tester</h2>
+          <p>Commencez chaque scénario par Accueil › <strong>Prise en charge</strong> › <strong>Nouveau</strong>, avec un patient fictif. Faites ceux que vos TDR permettent.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Scénario</th><th>Ce qu'il faut vérifier</th></tr></thead>
+              <tbody>
+                <tr><td>1. Enfant avec fièvre, sans signe de danger, TDR positif</td><td>Le test s'ouvre seul ; minuterie ; photo ; votre lecture puis celle de l'IA ; l'application propose l'AL et le parcours reprend</td></tr>
+                <tr><td>2. Fièvre, TDR négatif</td><td>Pas d'AL proposé ; si vous en donnez quand même, l'application demande la raison</td></tr>
+                <tr><td>3. Fièvre avec un signe de danger</td><td>Référence : centre de santé, dose pré-transfert quand elle est recommandée, code de référence de 12 caractères. <strong>Prévenez Donexa avant</strong> (voir section 5)</td></tr>
+                <tr><td>4. Lecture différente de celle de l'IA</td><td>L'encadré dit « Discordant car … » et vous pouvez corriger votre lecture</td></tr>
+                <tr><td>5. Test invalide</td><td>L'application demande de refaire avec une nouvelle cassette, puis de référer s'il reste invalide</td></tr>
+                <tr><td>6. Quitter pendant la minuterie</td><td>Le test reste dans <strong>Tests en cours</strong> ; la notification « Test prêt » sonne ; <strong>Reprendre</strong> repart au bon endroit</td></tr>
+                <tr><td>7. Tout un test hors ligne (mode avion)</td><td>Tout fonctionne sans réseau ; une fois reconnecté, le test part sans action de votre part</td></tr>
+                <tr><td>8. Les textes en kirundi</td><td>Changez la langue et relevez tout texte faux ou peu clair</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="fr-regles">5. Règles pendant le test</h2>
+          <ul>
+            <li><strong>N'envoyez pas le rapport mensuel</strong> (écran <strong>Rapports</strong>) : il irait dans le DHIS2 national. Tant qu'il n'est pas envoyé une première fois, rien ne part.</li>
+            <li><strong>Prévenez Donexa avant de tester une référence</strong> : elle arrive vraiment au centre de santé choisi, qui ne peut pas savoir que c'est un test.</li>
+            <li>Utilisez des <strong>patients fictifs</strong>, jamais le nom d'une vraie personne.</li>
+            <li>Chaque test terminé et sa photo sont <strong>envoyés à Audere</strong>, comme un test réel.</li>
+            <li>Vos tests apparaissent, anonymisés, dans le <strong>tableau de bord Paludisme</strong> d'OpenCareNet, sous l'unité de votre compte de test.</li>
+          </ul>
+
+          <h2 id="fr-retours">6. Envoyer vos retours</h2>
+          <ol>
+            <li>Dans l'application, touchez le bouton <strong>Donner mon avis</strong> (icône de bulle, en haut de l'écran) sur l'écran concerné. Choisissez ce qui ne va pas (« C'est difficile à comprendre », « C'est faux ou ça ne marche pas », « C'est lent », « Autre chose ») et ajoutez quelques mots. L'avis est envoyé à la synchronisation, avec le nom de l'écran.</li>
+            <li>Pour un problème plus long, ou avec des captures d'écran, écrivez à <a href="mailto:info.donexa@gmail.com?subject=Test%20OpenCareNet">info.donexa@gmail.com</a> avec l'objet « Test OpenCareNet » : le modèle du téléphone, l'écran, ce que vous avez fait, ce que vous attendiez et ce qui s'est passé.</li>
+          </ol>
+        </article>
+        <aside class="toc" aria-label="Sommaire">
+          <p>Sommaire</p>
+          <a href="#fr-avant">1. Ce qu'il vous faut</a>
+          <a href="#fr-installer">2. Installer</a>
+          <a href="#fr-demarrer">3. Premier démarrage</a>
+          <a href="#fr-scenarios">4. Scénarios</a>
+          <a href="#fr-regles">5. Règles</a>
+          <a href="#fr-retours">6. Retours</a>
+        </aside>
+      </div>
+    </section>

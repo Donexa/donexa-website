@@ -59,6 +59,13 @@ p { margin: 0 0 1em; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--action); border-bottom-color: var(--brand); }
 .nav .btn { margin-left: 10px; border-bottom: 2px solid var(--action); color: #fff; padding: 11px 20px; }
 .nav .btn:hover { color: #fff; border-bottom-color: var(--action-dark); }
+.header .nav { margin-left: auto; }
+/* FR | EN switch: always visible, next to the menu button on phones */
+.lang { display: flex; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font: 700 .85rem var(--sans); letter-spacing: .04em; flex-shrink: 0; }
+.lang > * { padding: 7px 11px; text-decoration: none; line-height: 1.2; }
+.lang span[aria-current] { background: var(--navy); color: #fff; }
+.lang a { color: var(--muted); }
+.lang a:hover { background: var(--tint); color: var(--action); }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; font: 600 .95rem var(--sans); color: var(--navy); cursor: pointer; }
 @media (max-width: 900px) {
   .menu-btn { display: inline-flex; align-items: center; gap: 8px; }
@@ -67,6 +74,7 @@ p { margin: 0 0 1em; }
   .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .nav .btn { margin: 14px 0 0; text-align: center; }
   .brand .sub { display: none; }
+  .lang { margin-left: auto; }
 }
 
 /* Buttons */
@@ -213,4 +221,5 @@ p { margin: 0 0 1em; }
 .footer li { margin-bottom: 10px; }
 .footer a { color: #dbe6f2; text-decoration: none; }
 .footer a:hover { color: #fff; text-decoration: underline; }
+.footer .social { font-size: .9rem; }
 .footer .legal { border-top: 1px solid var(--navy-2); margin-top: 48px; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .88rem; }
