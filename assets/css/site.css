@@ -250,3 +250,7 @@ p { margin: 0 0 1em; }
   .table-wrap { overflow: visible; }
   a { color: inherit; }
 }
+
+/* App icons on the product cards and pages */
+.app-icon { display: block; width: 56px; height: 56px; border-radius: 13px; margin-bottom: 18px; }
+.hero-icon { width: 72px; height: 72px; border-radius: 16px; margin: 6px 0 18px; }
