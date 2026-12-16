@@ -3,7 +3,7 @@ Usage: python -I gen.py <main_dir> <site_repo>"""
 import os, re, sys
 
 MAIN, SITE = sys.argv[1], sys.argv[2]
-V = '5'  # asset version (bump when site.css / site.js change)
+V = '6'  # asset version (bump when site.css / site.js change)
 
 EN_PATH = {
     '/': '/en/',

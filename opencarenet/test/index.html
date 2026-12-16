@@ -15,7 +15,7 @@
   <link rel="manifest" href="/assets/favicons/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=5">
+  <link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -57,6 +57,7 @@
           <ul>
             <li>Un <strong>téléphone Android</strong> avec appareil photo, connecté au compte Google dont vous avez donné l'adresse à Donexa.</li>
             <li>L'<strong>invitation au test interne</strong> de Google Play, et un <strong>compte de test OpenCareNet</strong> (nom d'utilisateur et mot de passe). Donexa vous les envoie personnellement ; ils ne figurent jamais sur cette page.</li>
+            <li>Un <strong>ordinateur ou un second écran</strong> pour afficher le QR code de configuration de la section 3 (ou cette page imprimée).</li>
             <li>Des <strong>TDR de paludisme</strong> de préférence parmi ceux de la liste de l'application (AdvDx Malaria Pf Ag (HRP-II), First Response Malaria Ag P.f (HRP2), First Response Malaria Ag pLDH/HRP2, Standard Q Malaria P.f/Pan Ag). L'IA lit la photo d'une vraie cassette.</li>
             <li>Une connexion internet pour la première connexion et pour la synchronisation.</li>
           </ul>
@@ -70,11 +71,16 @@
 
           <h2 id="fr-demarrer">3. Premier démarrage</h2>
           <ol>
-            <li>Activez la <strong>localisation</strong> : l'accueil reste bloqué tant qu'elle est coupée.</li>
+            <li>À l'écran <strong>Configuration initiale</strong>, autorisez la <strong>caméra</strong>, puis scannez le QR code ci-dessous. Affichez cette page sur un ordinateur ou un autre écran, ou imprimez-la : le téléphone ne peut pas scanner son propre écran.</li>
+            <li>Choisissez la langue (français ou kirundi).</li>
             <li>Connectez-vous avec votre compte de test, en ligne, et laissez la synchronisation finir.</li>
-            <li>Autorisez la <strong>caméra</strong> quand l'application la demande.</li>
+            <li>Activez la <strong>localisation</strong> : l'accueil reste bloqué tant qu'elle est coupée.</li>
             <li>Vérifiez que la carte <strong>Prise en charge</strong> apparaît sur l'accueil. Si elle manque : <strong>Réglages › Synchroniser maintenant</strong>, puis prévenez Donexa si elle manque toujours.</li>
           </ol>
+          <figure class="qr" id="fr-qr">
+            <img src="/assets/images/ocn-setup-qr.svg" alt="QR code de configuration d'OpenCareNet" width="260" height="260">
+            <figcaption><strong>QR code de configuration</strong><br>Il relie l'application au serveur OpenCareNet (oche.donexa.org). Il ne contient ni compte ni mot de passe : chaque testeur se connecte ensuite avec son propre compte. Le même code sert à toutes les installations.</figcaption>
+          </figure>
           <p>Le déroulé complet d'un test est décrit pas à pas dans le <a href="/opencarenet/manuel-formateur/#pas-a-pas">manuel du formateur</a>.</p>
 
           <h2 id="fr-scenarios">4. Les scénarios à tester</h2>
@@ -138,6 +144,6 @@
       <div class="legal"><span>© Donexa. Tous droits réservés.</span><a href="mailto:info.donexa@gmail.com">info.donexa@gmail.com</a></div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=5" defer></script>
+  <script src="/assets/js/site.js?v=6" defer></script>
 </body>
 </html>
