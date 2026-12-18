@@ -111,7 +111,7 @@
         <article class="prose">
           <span class="eyebrow">Privacy policy</span>
           <h2 style="margin-top:0">Privacy Policy</h2>
-          <p><strong>OpenCarenet CHE</strong> (Android app <code>org.donexa.opencarenet</code>). Effective date: 16 December 2026. This version replaces the policy of March 2024.</p>
+          <p><strong>OpenCarenet CHE</strong> (Android app <code>org.donexa.opencarenet</code>). Effective date: 18 December 2026. This version replaces the policy of 16 December 2026.</p>
           <div class="note"><strong>In short:</strong> patient files stay on the phone. What leaves the phone is either needed for care (referrals, with the patient as a one-way code, never the name), de-identified (malaria tests), or aggregate (monthly reports). We never sell data and the app shows no advertising.</div>
 
           <h2 id="p1">1. Who we are</h2>
@@ -141,15 +141,16 @@
           <h2 id="p4">4. Malaria test reading by Audere (HealthPulse AI)</h2>
           <p>To read malaria rapid tests, the app uses the HealthPulse AI software of our partner <strong>Audere</strong>. The photo of the test cassette is read on the phone. For each test, Audere's software then sends to Audere's servers:</p>
           <ul>
-            <li>the test record: a random test ID, a one-way code for the patient (the same SHA-256 hash as above, never the name), the start and end times, the AI readings and image quality checks, and the licence identifier;</li>
-            <li>the last photo of the test cassette taken during the test.</li>
+            <li>the test record: a random test ID, a one-way code for the patient (the same SHA-256 hash as above, never the name), the start and end times, the AI readings and image quality checks, the CHW's own readings (before and after seeing the AI's) with their times, and the licence identifier;</li>
+            <li>where the test was done: the GPS position (latitude and longitude), the CHW's health centre (its DHIS2 identifier) and the administrative areas it belongs to. The record says that a CHW did the test, but not who: never the CHW's name or username;</li>
+            <li>the last photo of the test cassette taken during the test, for all tests or for a part of them.</li>
           </ul>
-          <p>About once a week it also sends aggregate usage data, with no information about patients: app, software and Android versions, phone model, an installation ID, and counts of tests read. Audere uses this data to check and improve the accuracy of its test reading and to renew the software licence.</p>
+          <p>About once a week it also sends aggregate usage data, with no information about patients: app, software and Android versions, phone model, an installation ID, the Android device ID, and counts of tests read. Audere uses this data to check and improve the accuracy of its test reading and to renew the software licence.</p>
 
           <h2 id="p5">5. Permissions the app asks for</h2>
           <ul>
             <li><strong>Camera:</strong> to scan the setup QR code and to photograph malaria tests.</li>
-            <li><strong>Location:</strong> to record the position of a patient's home, of a visit or of a malaria test.</li>
+            <li><strong>Location:</strong> to record the position of a patient's home, of a visit or of a malaria test. The app needs it to work: without it, the home screen stays blocked.</li>
             <li><strong>Notifications:</strong> for reminders (follow-ups, monthly report).</li>
             <li><strong>Internet:</strong> to sign in and sync.</li>
           </ul>

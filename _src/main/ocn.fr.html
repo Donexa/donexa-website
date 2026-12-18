@@ -67,7 +67,7 @@
         <article class="prose">
           <span class="eyebrow">Confidentialité</span>
           <h2 style="margin-top:0">Règles de confidentialité</h2>
-          <p><strong>OpenCarenet CHE</strong> (application Android <code>org.donexa.opencarenet</code>). Date d'effet : 16 décembre 2026. Cette version remplace les règles de mars 2024.</p>
+          <p><strong>OpenCarenet CHE</strong> (application Android <code>org.donexa.opencarenet</code>). Date d'effet : 18 décembre 2026. Cette version remplace les règles du 16 décembre 2026.</p>
           <div class="note"><strong>En résumé :</strong> les dossiers des patients restent sur le téléphone. Ce qui quitte le téléphone est soit nécessaire aux soins (les références, où le patient n'apparaît que sous un code à sens unique, jamais son nom), soit anonymisé (les tests de paludisme), soit agrégé (les rapports mensuels). Nous ne vendons jamais de données et l'application n'affiche aucune publicité.</div>
 
           <h2 id="p1">1. Qui nous sommes</h2>
@@ -97,15 +97,16 @@
           <h2 id="p4">4. Lecture des tests de paludisme par Audere (HealthPulse AI)</h2>
           <p>Pour lire les tests de diagnostic rapide du paludisme, l'application utilise le logiciel HealthPulse AI de notre partenaire <strong>Audere</strong>. La photo de la cassette du test est lue sur le téléphone. Pour chaque test, le logiciel d'Audere envoie ensuite aux serveurs d'Audere :</p>
           <ul>
-            <li>la fiche du test : un identifiant de test aléatoire, un code à sens unique pour le patient (la même empreinte SHA-256 que ci-dessus, jamais le nom), les heures de début et de fin, les lectures de l'IA et les contrôles de qualité de l'image, et l'identifiant de licence ;</li>
-            <li>la dernière photo de la cassette prise pendant le test.</li>
+            <li>la fiche du test : un identifiant de test aléatoire, un code à sens unique pour le patient (la même empreinte SHA-256 que ci-dessus, jamais le nom), les heures de début et de fin, les lectures de l'IA et les contrôles de qualité de l'image, les lectures de l'ASC (avant et après avoir vu celle de l'IA) avec leurs heures, et l'identifiant de licence ;</li>
+            <li>le lieu du test : la position GPS (latitude et longitude), le centre de santé de l'ASC (son identifiant DHIS2) et les zones administratives dont il dépend. La fiche dit qu'un ASC a fait le test, mais pas lequel : jamais le nom ni le nom d'utilisateur de l'ASC ;</li>
+            <li>la dernière photo de la cassette prise pendant le test, pour tous les tests ou pour une partie d'entre eux.</li>
           </ul>
-          <p>Environ une fois par semaine, il envoie aussi des données d'utilisation agrégées, sans aucune information sur les patients : versions de l'application, du logiciel et d'Android, modèle du téléphone, un identifiant d'installation et le nombre de tests lus. Audere utilise ces données pour vérifier et améliorer la précision de sa lecture des tests et pour renouveler la licence du logiciel.</p>
+          <p>Environ une fois par semaine, il envoie aussi des données d'utilisation agrégées, sans aucune information sur les patients : versions de l'application, du logiciel et d'Android, modèle du téléphone, un identifiant d'installation, l'identifiant Android de l'appareil et le nombre de tests lus. Audere utilise ces données pour vérifier et améliorer la précision de sa lecture des tests et pour renouveler la licence du logiciel.</p>
 
           <h2 id="p5">5. Autorisations demandées par l'application</h2>
           <ul>
             <li><strong>Appareil photo :</strong> pour scanner le QR code de configuration et photographier les tests de paludisme.</li>
-            <li><strong>Localisation :</strong> pour enregistrer la position du domicile d'un patient, d'une visite ou d'un test de paludisme.</li>
+            <li><strong>Localisation :</strong> pour enregistrer la position du domicile d'un patient, d'une visite ou d'un test de paludisme. L'application en a besoin pour fonctionner : sans elle, l'écran d'accueil reste bloqué.</li>
             <li><strong>Notifications :</strong> pour les rappels (suivis, rapport mensuel).</li>
             <li><strong>Internet :</strong> pour se connecter et synchroniser.</li>
           </ul>
